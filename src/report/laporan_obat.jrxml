@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd"
+  name="laporan_obat" pageWidth="842" pageHeight="595" orientation="Landscape"
+  columnWidth="802" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20">
+  <queryString><![CDATA[SELECT * FROM tb_obat ORDER BY kode_obat]]></queryString>
+  <field name="kode_obat" class="java.lang.String"/>
+  <field name="nama_obat" class="java.lang.String"/>
+  <field name="jenis" class="java.lang.String"/>
+  <field name="produsen" class="java.lang.String"/>
+  <field name="tgl_kadaluarsa" class="java.sql.Date"/>
+  <field name="kategori" class="java.lang.String"/>
+  <field name="stok" class="java.lang.Integer"/>
+  <field name="harga" class="java.math.BigDecimal"/>
+  <title><band height="50">
+    <staticText><reportElement x="0" y="10" width="802" height="30"/>
+      <textElement textAlignment="Center"><font size="18" isBold="true"/></textElement>
+      <text><![CDATA[LAPORAN DATA OBAT & ALAT KESEHATAN APOTEK]]></text></staticText>
+  </band></title>
+  <columnHeader><band height="24">
+    <staticText><reportElement x="0" y="0" width="70" height="24" mode="Opaque" backcolor="#0F9D8A" forecolor="#FFFFFF"/><box><pen lineWidth="0.5"/></box><text><![CDATA[Kode]]></text></staticText>
+    <staticText><reportElement x="70" y="0" width="170" height="24" mode="Opaque" backcolor="#0F9D8A" forecolor="#FFFFFF"/><box><pen lineWidth="0.5"/></box><text><![CDATA[Nama Obat]]></text></staticText>
+    <staticText><reportElement x="240" y="0" width="100" height="24" mode="Opaque" backcolor="#0F9D8A" forecolor="#FFFFFF"/><box><pen lineWidth="0.5"/></box><text><![CDATA[Jenis]]></text></staticText>
+    <staticText><reportElement x="340" y="0" width="140" height="24" mode="Opaque" backcolor="#0F9D8A" forecolor="#FFFFFF"/><box><pen lineWidth="0.5"/></box><text><![CDATA[Produsen]]></text></staticText>
+    <staticText><reportElement x="480" y="0" width="90" height="24" mode="Opaque" backcolor="#0F9D8A" forecolor="#FFFFFF"/><box><pen lineWidth="0.5"/></box><text><![CDATA[Kadaluarsa]]></text></staticText>
+    <staticText><reportElement x="570" y="0" width="80" height="24" mode="Opaque" backcolor="#0F9D8A" forecolor="#FFFFFF"/><box><pen lineWidth="0.5"/></box><text><![CDATA[Kategori]]></text></staticText>
+    <staticText><reportElement x="650" y="0" width="60" height="24" mode="Opaque" backcolor="#0F9D8A" forecolor="#FFFFFF"/><box><pen lineWidth="0.5"/></box><text><![CDATA[Stok]]></text></staticText>
+    <staticText><reportElement x="710" y="0" width="92" height="24" mode="Opaque" backcolor="#0F9D8A" forecolor="#FFFFFF"/><box><pen lineWidth="0.5"/></box><text><![CDATA[Harga]]></text></staticText>
+  </band></columnHeader>
+  <detail><band height="22">
+    <textField><reportElement x="0" y="0" width="70" height="22"/><box><pen lineWidth="0.5"/></box><textFieldExpression><![CDATA[$F{kode_obat}]]></textFieldExpression></textField>
+    <textField><reportElement x="70" y="0" width="170" height="22"/><box><pen lineWidth="0.5"/></box><textFieldExpression><![CDATA[$F{nama_obat}]]></textFieldExpression></textField>
+    <textField><reportElement x="240" y="0" width="100" height="22"/><box><pen lineWidth="0.5"/></box><textFieldExpression><![CDATA[$F{jenis}]]></textFieldExpression></textField>
+    <textField><reportElement x="340" y="0" width="140" height="22"/><box><pen lineWidth="0.5"/></box><textFieldExpression><![CDATA[$F{produsen}]]></textFieldExpression></textField>
+    <textField><reportElement x="480" y="0" width="90" height="22"/><box><pen lineWidth="0.5"/></box><textFieldExpression><![CDATA[String.valueOf($F{tgl_kadaluarsa})]]></textFieldExpression></textField>
+    <textField><reportElement x="570" y="0" width="80" height="22"/><box><pen lineWidth="0.5"/></box><textFieldExpression><![CDATA[$F{kategori}]]></textFieldExpression></textField>
+    <textField><reportElement x="650" y="0" width="60" height="22"/><box><pen lineWidth="0.5"/></box><textFieldExpression><![CDATA[String.valueOf($F{stok})]]></textFieldExpression></textField>
+    <textField><reportElement x="710" y="0" width="92" height="22"/><box><pen lineWidth="0.5"/></box><textFieldExpression><![CDATA[String.valueOf($F{harga})]]></textFieldExpression></textField>
+  </band></detail>
+</jasperReport>
